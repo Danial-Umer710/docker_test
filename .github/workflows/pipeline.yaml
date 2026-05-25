@@ -1,0 +1,30 @@
+name: Sonic's First DevOps Pipeline
+
+# 1. Trigger the pipeline every time someone pushes code to the master branch
+on:
+  push:
+    branches: [ master ]
+
+# 2. What execution blocks should run?
+jobs:
+  test-and-build:
+    # Tell GitHub to spin up a clean Ubuntu virtual machine in the cloud
+    runs-on: ubuntu-latest
+
+    steps:
+    # Step A: Copy our code from Git onto the cloud runner machine
+    - name: Check out our repository code
+      uses: actions/checkout@v4
+
+    # Step B: Run a fake automated syntax test
+    - name: Run Code Linting and Quality Checks
+      run: |
+        echo "Running automated tests..."
+        grep -q "Hello Sonic" index.html
+        echo "Tests passed successfully!"
+
+    # Step C: Verify Docker is alive on the runner and simulate a build
+    - name: Verify Docker Environment
+      run: |
+        docker --version
+        echo "Pipeline execution completed successfully!"

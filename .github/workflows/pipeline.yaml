@@ -1,30 +1,29 @@
-name: Sonic's First DevOps Pipeline
+name: Sonic Automated Build Check
 
-# 1. Trigger the pipeline every time someone pushes code to the master branch
+# 1. Trigger this script every time code is pushed to 'main'
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
 
-# 2. What execution blocks should run?
+# 2. The execution steps the cloud server will take
 jobs:
-  test-and-build:
-    # Tell GitHub to spin up a clean Ubuntu virtual machine in the cloud
+  verify-application:
     runs-on: ubuntu-latest
 
     steps:
-    # Step A: Copy our code from Git onto the cloud runner machine
-    - name: Check out our repository code
+    # Step A: Download your code onto the cloud server
+    - name: Clone Code Repository
       uses: actions/checkout@v4
 
-    # Step B: Run a fake automated syntax test
-    - name: Run Code Linting and Quality Checks
+    # Step B: Test your index.html file before doing anything else
+    - name: Test Web Page Content
       run: |
-        echo "Running automated tests..."
+        echo "Testing if the web page is valid..."
         grep -q "Hello Sonic" index.html
-        echo "Tests passed successfully!"
+        echo "Test passed! Page text is verified."
 
-    # Step C: Verify Docker is alive on the runner and simulate a build
-    - name: Verify Docker Environment
+    # Step C: Simulate building the Docker image to ensure your Dockerfile isn't broken
+    - name: Test Docker Build Syntax
       run: |
-        docker --version
-        echo "Pipeline execution completed successfully!"
+        docker build -t test-image:latest .
+        echo "Docker build completed with zero syntax errors!"
